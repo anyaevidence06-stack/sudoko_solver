@@ -9,6 +9,9 @@ The project provides two ways to solve a Sudoku puzzle:
 
 `0` represents an empty cell.
 
+> **About this repository**
+> This is my fork of [NueloSE/sudoko_solver](https://github.com/NueloSE/sudoko_solver), a team project. The solver code was written by **NueloSE** and **zehnaatsek-jpg**. My contribution is this documentation, merged into the original project in pull requests [#3](https://github.com/NueloSE/sudoko_solver/pull/3) and [#4](https://github.com/NueloSE/sudoko_solver/pull/4). See [Credits and contributions](#credits-and-contributions).
+
 ## Features
 
 * Accepts standard 9×9 Sudoku puzzles.
@@ -214,6 +217,15 @@ It:
 
 Displays the Sudoku board in a readable 9×9 grid with 3×3 box separators.
 
+## Requirements and Installation
+
+You need **Python 3**. The solver uses only Python's standard library, so there is nothing to install.
+
+```bash
+git clone https://github.com/anyaevidence06-stack/sudoko_solver.git
+cd sudoko_solver
+```
+
 ## Running the Solver
 
 ### Using `solver.py`
@@ -269,3 +281,21 @@ The goal of this project is to build a simple Sudoku solver while practicing:
 * Code reuse between Python files
 
 The project is intentionally kept simple so that the solving process can be understood step by step rather than hidden behind complex libraries or advanced techniques.
+
+## Credits and Contributions
+
+This is a collaborative project. Who wrote what, from the project's commit history:
+
+| Contributor | Contribution |
+|---|---|
+| [NueloSE](https://github.com/NueloSE) | Project owner. Board validator, backtracking solver, the file-based `solver2.py`, refactoring, and `puzzle.txt` |
+| [zehnaatsek-jpg](https://github.com/zehnaatsek-jpg) | Board printer and reading the board from user input (pull requests [#1](https://github.com/NueloSE/sudoko_solver/pull/1) and [#2](https://github.com/NueloSE/sudoko_solver/pull/2)) |
+| [anyaevidence06-stack](https://github.com/anyaevidence06-stack) (Evidence Anya) | This README: [#3](https://github.com/NueloSE/sudoko_solver/pull/3) created it, and [#4](https://github.com/NueloSE/sudoko_solver/pull/4) added more detail and corrections. Both are merged into the original repository |
+
+## Ideas for a Future Code Contribution
+
+Improvements I've identified for a possible next contribution to the original project:
+
+* **Automated tests.** The project has none yet. Useful tests would check the row, column and box functions, `is_valid_board()` on boards with duplicates, and `solve()` on a known puzzle and on an unsolvable board.
+* **Consistent exit codes.** When the board is invalid or unsolvable, `solver.py` prints an error but exits with code `0` (success). `solver2.py` exits with `1` for an invalid board, but with `0` when no solution exists. Returning a non-zero code for every error would let scripts and tests detect failures.
+* **Less repetition in validation.** `is_valid_board()` repeats a similar duplicate-checking loop for rows, columns and boxes. A shared helper would make it shorter and easier to maintain.
